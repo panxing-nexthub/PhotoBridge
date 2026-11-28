@@ -1,0 +1,17 @@
+{
+  "name": "PhotoBridge 照片直传",
+  "short_name": "PhotoBridge",
+  "description": "从 iPhone 直接向同一 Wi-Fi 下的电脑传输原始照片。",
+  "start_url": "/?key=__ACCESS_KEY__",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PhotoBridge">
+  <link rel="manifest" href="/manifest.webmanifest?key=__ACCESS_KEY__">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>PhotoBridge</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand">PhotoBridge</div>
+      <h1>把照片交给电脑</h1>
+      <p>在同一 Wi-Fi 下直接传输原文件，不经过第三方云盘。</p>
+    </header>
+
+    <section class="connection-card" aria-live="polite">
+      <span class="status-dot" id="statusDot"></span>
+      <div>
+        <strong id="connectionTitle">正在连接电脑</strong>
+        <span id="connectionDetail">请稍候…</span>
+      </div>
+    </section>
+
+    <section class="folder-card">
+      <div class="folder-heading">
+        <div class="main-folder-location">
+          <span class="eyebrow">电脑端保存位置：</span>
+          <strong class="folder-base" id="folderBase">当前目录</strong>
+        </div>
+        <button type="button" class="change-main-folder" id="showMainFolderButton">
+          更换主文件夹
+        </button>
+      </div>
+
+      <div class="main-folder-picker" id="mainFolderPicker" hidden>
+        <div class="main-folder-picker-heading">
+          <strong>电脑主文件夹</strong>
+          <button type="button" id="closeMainFolderButton">取消</button>
+        </div>
+        <p class="browser-path" id="mainFolderBrowserPath">所有磁盘</p>
+        <div class="browser-actions">
+          <button type="button" id="browseRootsButton">磁盘</button>
+          <button type="button" id="browseParentButton">上一级</button>
+          <button type="button" id="selectMainFolderButton">使用此文件夹</button>
+        </div>
+        <div class="folder-browser-list" id="mainFolderList"></div>
+        <p class="browser-status" id="mainFolderBrowserStatus"></p>
+      </div>
+
+      <label class="subfolder-select-title" for="folderSelect">选择子文件夹</label>
+      <div class="subfolder-select-wrap">
+        <select id="folderSelect">
+          <option value="">自动按日期新建文件夹</option>
+        </select>
+        <span class="select-chevron" aria-hidden="true">⌄</span>
+      </div>
+
+      <div class="folder-create">
+        <label class="new-folder-field">
+          <span class="field-label">新建子文件夹</span>
+          <input
+            id="newFolderInput"
+            type="text"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="输入自定义名称"
+          >
+        </label>
+        <button type="button" id="createFolderButton">新建并使用</button>
+      </div>
+      <p class="folder-hint" id="folderHint">照片会保存到电脑默认目录下。</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="drop-zone" id="dropZone">
+        <div class="photo-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <h2>选择要传输的照片</h2>
+        <p>照片和视频会按原始文件保存。</p>
+
+        <label class="primary-button">
+          从相册选择
+          <input id="photoInput" type="file" accept="image/*,video/*,.heic,.heif" multiple>
+        </label>
+
+        <label class="secondary-button">
+          从“文件”选择原片
+          <input id="fileInput" type="file" multiple>
+        </label>
+      </div>
+
+      <div class="notice">
+        <strong>需要完整保留 HEIC？</strong>
+        <span>优先使用“从文件选择原片”。iOS 相册的网页选择器有时会把 HEIC 转成 JPEG。</span>
+      </div>
+    </section>
+
+    <section class="queue-section" id="queueSection" hidden>
+      <div class="queue-heading">
+        <h2>传输列表</h2>
+        <button type="button" id="clearButton">清除已完成</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <ul class="file-list" id="fileList"></ul>
+    </section>
+
+    <footer>
+      <span>关闭电脑上的 PhotoBridge 后，连接会自动停止。</span>
+      <span id="saveLocation"></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
